@@ -1,0 +1,25 @@
+name: Build Windows C++ app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download WebView2 SDK
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri https://www.nuget.org/api/v2/package/Microsoft.Web.WebView2/1.0.2592.51 -OutFile wv2.zip
+          Expand-Archive wv2.zip -DestinationPath packages/Microsoft.Web.WebView2.1.0.2592.51 -Force
+      - name: Configure
+        run: cmake -S . -B build -A x64
+      - name: Build
+        run: cmake --build build --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AMAX-Windows-C++
+          path: build/Release/
