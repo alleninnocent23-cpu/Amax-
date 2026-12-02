@@ -1,0 +1,2 @@
+# Amax-
+An ai assistant 
